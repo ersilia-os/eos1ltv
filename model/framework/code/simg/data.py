@@ -1,5 +1,5 @@
-import uuid
 import os
+import tempfile
 from typing import List, Optional, Tuple
 
 import numpy as np
@@ -42,21 +42,23 @@ def get_connectivity_info(xyz_data: Optional[List[str]] = None,
 
     # Generate and read SDF from openbabel
     if sdf_file is None:
-        unique_name = uuid.uuid4().hex
-        xyz_temp_filename = unique_name + ".xyz"
-        sdf_temp_filename = unique_name + ".sdf"
+        # Work in a private temporary directory: the current directory may be read-only
+        # (e.g. Apptainer/Singularity runs); the directory is removed on exit.
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            xyz_temp_filename = os.path.join(tmp_dir, "molecule.xyz")
+            sdf_temp_filename = os.path.join(tmp_dir, "molecule.sdf")
 
-        # Write the xyz file
-        with open(xyz_temp_filename, "w") as f:
-            f.write(str(len(xyz_data)) + "\n\n")  # XYZ header
-            for line in xyz_data:
-                f.write(line)
-        os.system(
-            "obabel {0} -O {1} >/dev/null 2>&1".format(xyz_temp_filename, sdf_temp_filename)
-        )
+            # Write the xyz file
+            with open(xyz_temp_filename, "w") as f:
+                f.write(str(len(xyz_data)) + "\n\n")  # XYZ header
+                for line in xyz_data:
+                    f.write(line)
+            os.system(
+                "obabel {0} -O {1} >/dev/null 2>&1".format(xyz_temp_filename, sdf_temp_filename)
+            )
 
-        with open(sdf_temp_filename) as f:
-            sdf_lines = f.readlines()
+            with open(sdf_temp_filename) as f:
+                sdf_lines = f.readlines()
     else:
         with open(sdf_file) as f:
             sdf_lines = f.readlines()
@@ -77,11 +79,6 @@ def get_connectivity_info(xyz_data: Optional[List[str]] = None,
             continue
         # (source_node, target_node, bond_type)
         connectivity.append((int(A[0]) - 1, int(A[1]) - 1, int(A[2])))
-    
-    # Delete files after use
-    if sdf_file is None:
-        os.remove(xyz_temp_filename)
-        os.remove(sdf_temp_filename)
 
     if indexing_function is not None:
         connectivity = indexing_function(connectivity)
