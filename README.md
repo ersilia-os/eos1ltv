@@ -3,7 +3,7 @@
 Chemical Representation and Interaction Discovery with Stereoelectronics-Infused Molecular Graphs. This work introduces a novel approach to infusing quantum-chemical-rich information into molecular graphs via stereoelectronic effects.
 
 This model was incorporated on 2026-09-07.
-Last packaged on 2026-11-16.
+Last packaged on 2026-11-30.
 
 ## Information
 ### Identifiers
@@ -52,11 +52,11 @@ _10 of 128 columns are shown_
 ### Resource Consumption
 - **Model Size (Mb):** `14`
 - **Environment Size (Mb):** `1701`
-- **Image Size (Mb):** `561.48`
+- **Image Size (Mb):** `561.33`
 
 **Computational Performance (seconds):**
-- 10 inputs: `33.57`
-- 100 inputs: `149.63`
+- 10 inputs: `33.54`
+- 100 inputs: `202.68`
 - 10000 inputs: `-1`
 
 ### References
