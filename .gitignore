@@ -1,6 +1,3 @@
-# Added manually
-model/framework/fit/
-
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]
@@ -134,3 +131,6 @@ dmypy.json
 
 # eosvc local bookkeeping (access policy lock)
 .eosvc/
+
+#eosvc managed
+model/framework/fit/*
