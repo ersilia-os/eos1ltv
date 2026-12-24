@@ -1,0 +1,73 @@
+{
+  "eos_id": "eos1ltv",
+  "slug": "simg-chemical-embeddings",
+  "task": "Representation",
+  "subtask": "Featurization",
+  "status": "pointers_only",
+  "caveat": "The embedding comes from networks trained to predict computed quantum-chemistry values, not bioactivity. The weights learned nothing about Al, As and Hg, and saw almost no molecules with B, Si or Bi, although these elements are in the model's atom list. Conformers are made with RDKit.",
+  "licence_note": "The Hugging Face repository that holds the data states no licence. CC-BY-4.0 is the licence of the authors' GitHub code repository. The structures are GEOM conformers (CC0-1.0, Harvard Dataverse doi:10.7910/DVN/JNGTDF).",
+  "label_origin": "none",
+  "negatives": "none",
+  "training_subset": "none",
+  "data_match": "none",
+  "libraries": [
+    {
+      "name": "simg-geom-nbo",
+      "status": "pointer",
+      "dataset_role": "supervised-pretraining",
+      "dataset": "SIMG GEOM NBO dataset (Boiko et al. 2025): DFT and NBO calculations on GEOM conformers, chosen at random (first round) and by active learning (three more rounds); Hugging Face gomesgroup/simg, folder geom/, commit 54497c9 (2025-08-24)",
+      "n_compounds": 62336,
+      "label_type": "continuous",
+      "label_rule": "Natural bond orbital (NBO) values at wB97M-V/def2-SVPD: 4 per atom (charge; core, valence and total electrons), 5 per lone pair, 7 per bond, 6 per atom-bond pair and 3 per orbital interaction; also the number and type of lone pairs of each atom, as classes",
+      "label_origin": "computed",
+      "reason_code": "too_large",
+      "reason": "The folder is 78.1 GB on Hugging Face: the raw calculations twice (json and jsonl, 34.3 GB each), extracted text files (4.0 GB) and the training graphs (5.5 GB). It is public, so it is linked.",
+      "dataset_url": "https://huggingface.co/gomesgroup/simg/tree/main/geom",
+      "data_license": "CC-BY-4.0",
+      "data_license_source": "https://github.com/gomesgroup/simg/blob/main/LICENSE",
+      "data_license_basis": "repo-license",
+      "evidence": "Tensors of lp_pred_model.ckpt and nbo_pred_model.ckpt are identical to the files on Hugging Face. nbo_pred_model.ckpt stores the path models/GEOM/part0. The optimizer state of both files shows training on S, P, Cl, Br, I and B, which QM9 does not have. Counts read from the 12 graph files and from the json and jsonl file sizes (2026-12-24). Paper: doi:10.1038/s42256-025-01031-9, arXiv 2408.04520, section 2.3",
+      "confidence": "high",
+      "note": "n_compounds counts structures (one conformer each), by round: 29,505, 10,468, 13,163 and 9,200. 62,335 have a training graph. The shipped weights were most likely trained on the first round only: batch counts and elements in both files fit that round and not the full set. That round has 14,755 training, 7,318 validation and 7,431 test graphs. The lone-pair network saw about 14,700 structures; the NBO network, which makes the embedding, is one of an ensemble of three and saw about a third of the training graphs (about 4,900). The QM9 set in the same repository (qm9/) did not train these weights."
+    }
+  ],
+  "approvals": [
+    {
+      "gate": "data",
+      "decision": "pointer only",
+      "by": "GemmaTuron",
+      "date": "2026-12-02",
+      "note": "GEOM NBO set; QM9 NBO mentioned in notes"
+    },
+    {
+      "gate": "mapping",
+      "decision": "ok",
+      "by": "GemmaTuron",
+      "date": "2026-12-02",
+      "note": "supervised-pretraining"
+    },
+    {
+      "gate": "licence",
+      "decision": "CC-BY-4.0, repo-license",
+      "by": "GemmaTuron",
+      "date": "2026-12-02"
+    },
+    {
+      "gate": "bucket",
+      "decision": "public",
+      "by": "GemmaTuron",
+      "date": "2026-12-02"
+    },
+    {
+      "gate": "upload",
+      "decision": "upload and push",
+      "by": "GemmaTuron",
+      "date": "2026-12-02"
+    }
+  ],
+  "migration": {
+    "from": "December 2026 collection record (README, provenance.csv and an older training_data.json)",
+    "collected": "December 2026",
+    "converted": "2026-12-24"
+  }
+}
